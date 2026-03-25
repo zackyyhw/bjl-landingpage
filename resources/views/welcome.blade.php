@@ -200,94 +200,455 @@
     <section id="layanan"
         class="relative min-h-[calc(100vh-80px)] flex items-center py-10 bg-green-50 scroll-mt-20 overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl font-bold text-gray-900">Sektor Unggulan Kami</h2>
-                <p class="mt-4 text-gray-600">Proyek-proyek strategis yang sedang dan akan kami jalankan.</p>
+
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <div
+                    class="inline-block px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold text-xs tracking-wide uppercase mb-3">
+                    Portofolio Bisnis
+                </div>
+                <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl md:text-5xl mb-4">
+                    Sektor <span class="text-emerald-600">Unggulan</span> Kami
+                </h2>
+                <p class="text-lg text-gray-600">
+                    Proyek-proyek strategis dan ekspansi bisnis yang sedang kami kembangkan untuk memberikan dampak
+                    nyata bagi infrastruktur dan gaya hidup modern.
+                </p>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+
                 <div
-                    class="bg-white rounded-2xl shadow-xl overflow-hidden border border-green-100 hover:shadow-2xl transition-shadow">
-                    <div class="h-64 bg-green-200 flex items-center justify-center">
-                        <span class="text-green-800 font-medium">[Gambar Ilustrasi EV Charger Vinfast]
-                            <img src="{{ asset('images/charging-station-vinfast.jpg') }}"
-                                alt="EV Car Charging">
-                        </span>
+                    class="group relative rounded-3xl overflow-hidden bg-white shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 border border-gray-100">
+
+                    <div class="relative h-72 lg:h-80 w-full overflow-hidden bg-green-900">
+                        <img src="{{ asset('images/charging-station-vinfast.jpg') }}"
+                            alt="EV Charging Station Vinfast"
+                            class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-110 block">
+
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-gray-900/80 via-gray-900/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-500">
+                        </div>
+
+                        <div
+                            class="absolute top-6 right-6 bg-emerald-500/90 backdrop-blur-sm text-white text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider shadow-md">
+                            Infrastruktur EV
+                        </div>
                     </div>
-                    <div class="p-8">
-                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Infrastruktur EV Vinfast</h3>
-                        <p class="text-gray-600">Penyedia titik lokasi dan instalasi fasilitas pengisian daya (EV
-                            Charging Station) untuk ekosistem mobil listrik Vinfast dalam waktu dekat.</p>
+
+                    <div class="p-8 relative bg-white">
+                        <div
+                            class="absolute -top-10 left-8 w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-lg">
+                            <div
+                                class="w-12 h-12 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-600">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <h3
+                            class="mt-4 text-2xl font-bold text-gray-900 mb-3 group-hover:text-emerald-600 transition-colors duration-300">
+                            EV Charging Vinfast
+                        </h3>
+                        <p class="text-gray-600 mb-8 leading-relaxed">
+                            Penyedia titik lokasi dan instalasi fasilitas pengisian daya (EV Charging Station) untuk
+                            mendukung ekosistem mobilitas hijau mobil listrik Vinfast di berbagai titik strategis.
+                        </p>
+
+                        {{-- <div
+                            class="flex items-center text-emerald-600 font-semibold group-hover:text-emerald-700 cursor-pointer">
+                            <span>Pelajari Proyek Ini</span>
+                            <svg class="w-5 h-5 ml-2 transform transition-transform duration-300 group-hover:translate-x-2"
+                                fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                    d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                            </svg>
+                        </div> --}}
                     </div>
                 </div>
+
                 <div
-                    class="bg-white rounded-2xl shadow-xl overflow-hidden border border-green-100 hover:shadow-2xl transition-shadow">
-                    <div class="h-64 bg-green-200 flex items-center justify-center">
-                        <span class="text-green-800 font-medium">[Gambar Ilustrasi Pangan Hotel]</span>
+                    class="group relative rounded-3xl overflow-hidden bg-white shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 border border-gray-100">
+
+                    <div class="relative h-72 lg:h-80 w-full overflow-hidden bg-amber-900">
+                        <img src="{{ asset('images/delivery-man.jpg') }}" alt="Pasokan Pangan Premium"
+                            class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-110 block">
+
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-gray-900/80 via-gray-900/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-500">
+                        </div>
+
+                        <div
+                            class="absolute top-6 right-6 bg-amber-500/90 backdrop-blur-sm text-white text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider shadow-md">
+                            Coming Soon
+                        </div>
                     </div>
-                    <div class="p-8">
-                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Pasokan Pangan Premium</h3>
-                        <p class="text-gray-600">Kerja sama penyediaan bahan pangan segar dan berkualitas tinggi untuk
-                            kebutuhan kuliner hotel berbintang (Coming Soon).</p>
+
+                    <div class="p-8 relative bg-white">
+                        <div
+                            class="absolute -top-10 left-8 w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-lg">
+                            <div
+                                class="w-12 h-12 rounded-full bg-amber-50 flex items-center justify-center text-amber-500">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M21 15a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v10z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 21h6"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 17v4"></path>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <h3
+                            class="mt-4 text-2xl font-bold text-gray-900 mb-3 group-hover:text-amber-500 transition-colors duration-300">
+                            Pasokan Pangan Hotel
+                        </h3>
+                        <p class="text-gray-600 mb-8 leading-relaxed">
+                            Membangun jaringan suplai bahan pangan segar dan berkualitas premium untuk memenuhi standar
+                            operasional hotel berbintang dan industri hospitalitas.
+                        </p>
+
+                        {{-- <div
+                            class="flex items-center text-amber-500 font-semibold group-hover:text-amber-600 cursor-pointer">
+                            <span>Eksplorasi Rencana Kami</span>
+                            <svg class="w-5 h-5 ml-2 transform transition-transform duration-300 group-hover:translate-x-2"
+                                fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                    d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                            </svg>
+                        </div> --}}
                     </div>
                 </div>
+
             </div>
         </div>
     </section>
 
     <section id="kbli"
-        class="relative min-h-[calc(100vh-80px)] flex items-center py-10 bg-white scroll-mt-20 overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 class="text-3xl font-bold text-green-900">Bidang Usaha (KBLI)</h2>
-            <p class="mt-4 text-gray-600 mb-10">Berikut adalah daftar Klasifikasi Baku Lapangan Usaha Indonesia (KBLI)
-                resmi kami.</p>
+        class="relative min-h-[calc(100vh-80px)] flex flex-col pt-20 lg:pt-28 pb-0 bg-white scroll-mt-20 overflow-hidden">
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-                <div class="bg-green-50 p-6 rounded-xl border border-green-200">
-                    <h4 class="font-bold text-green-800 text-xl">[KBLI 1]</h4>
-                    <p class="text-sm text-gray-600 mt-2">Deskripsi bidang usaha KBLI 1...</p>
+        <div class="max-w-7xl shrink-0 mx-auto px-4 sm:px-6 lg:px-8 text-center mb-12 lg:mb-16 z-10">
+            <div
+                class="inline-block px-4 py-1.5 rounded-full bg-green-100 text-green-800 font-semibold text-md tracking-wide uppercase mb-3">
+                Lisensi Resmi
+            </div>
+            <h2 class="text-4xl font-extrabold text-green-950 sm:text-5xl">Bidang Usaha (KBLI)</h2>
+            <p class="mt-4 text-gray-600 tracking-wider">Arahkan kursor ke pilar di bawah untuk membuka detail bidang
+                usaha kami.</p>
+        </div>
+
+        <div class="flex flex-col lg:flex-row w-full flex-1 min-h-150 lg:min-h-100">
+
+            <div
+                class="group relative flex-1 hover:flex-3 lg:hover:flex-4 transition-all duration-700 ease-in-out overflow-hidden bg-linear-to-br from-green-900 to-green-950 cursor-pointer border-b lg:border-b-0 lg:border-r border-green-800">
+
+                <div
+                    class="absolute -bottom-10 -right-5 text-[150px] lg:text-[200px] font-black text-white/5 pointer-events-none transform group-hover:-translate-y-6 group-hover:scale-110 transition-all duration-700 ease-in-out">
+                    1
                 </div>
-                <div class="bg-green-50 p-6 rounded-xl border border-green-200">
-                    <h4 class="font-bold text-green-800 text-xl">[KBLI 2]</h4>
-                    <p class="text-sm text-gray-600 mt-2">Deskripsi bidang usaha KBLI 2...</p>
-                </div>
-                <div class="bg-green-50 p-6 rounded-xl border border-green-200">
-                    <h4 class="font-bold text-green-800 text-xl">[KBLI 3]</h4>
-                    <p class="text-sm text-gray-600 mt-2">Deskripsi bidang usaha KBLI 3...</p>
+
+                <div class="absolute inset-0 p-6 lg:p-10 flex flex-col justify-end z-10">
+                    <div
+                        class="w-12 h-12 mb-4 rounded-full bg-green-800/50 border border-green-600 flex items-center justify-center text-green-400 shrink-0 backdrop-blur-sm">
+                        <span class="font-bold">01</span>
+                    </div>
+
+                    <div class="flex items-center gap-4">
+                        <h3 class="text-xl lg:text-3xl font-bold text-white whitespace-nowrap min-w-[200px]">
+                            [KBLI Client 1]
+                        </h3>
+                        <svg class="w-6 h-6 text-green-400 opacity-0 transform -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-700 ease-in-out shrink-0"
+                            fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                        </svg>
+                    </div>
+
+                    <div
+                        class="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-all duration-700 ease-in-out">
+                        <div class="overflow-hidden">
+                            <p
+                                class="pt-4 text-sm lg:text-lg text-green-100/80 leading-relaxed min-w-[300px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 delay-100">
+                                Ini adalah tempat untuk deskripsi detail KBLI pertama Anda nantinya. Saat kartu melebar,
+                                teks ini akan muncul dengan animasi transisi yang mulus.
+                            </p>
+                        </div>
+                    </div>
                 </div>
             </div>
+
+            <div
+                class="group relative flex-1 hover:flex-[3] lg:hover:flex-[4] transition-all duration-700 ease-in-out overflow-hidden bg-emerald-50 cursor-pointer border-b lg:border-b-0 lg:border-r border-emerald-200">
+
+                <div
+                    class="absolute -bottom-10 -right-5 text-[150px] lg:text-[200px] font-black text-emerald-900/5 pointer-events-none transform group-hover:-translate-y-6 group-hover:scale-110 transition-all duration-700 ease-in-out">
+                    2
+                </div>
+
+                <div class="absolute inset-0 p-6 lg:p-10 flex flex-col justify-end z-10">
+                    <div
+                        class="w-12 h-12 mb-4 rounded-full bg-emerald-200/50 border border-emerald-300 flex items-center justify-center text-emerald-700 shrink-0 backdrop-blur-sm">
+                        <span class="font-bold">02</span>
+                    </div>
+
+                    <div class="flex items-center gap-4">
+                        <h3 class="text-xl lg:text-3xl font-bold text-gray-900 whitespace-nowrap min-w-[200px]">
+                            [KBLI Client 2]
+                        </h3>
+                        <svg class="w-6 h-6 text-emerald-500 opacity-0 transform -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-700 ease-in-out shrink-0"
+                            fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                        </svg>
+                    </div>
+
+                    <div
+                        class="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-all duration-700 ease-in-out">
+                        <div class="overflow-hidden">
+                            <p
+                                class="pt-4 text-sm lg:text-lg text-gray-600 leading-relaxed min-w-[300px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 delay-100">
+                                Detail deskripsi untuk bidang usaha kedua akan ditempatkan di sini. Ukuran akan
+                                menyesuaikan secara dinamis.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                class="group relative flex-1 hover:flex-[3] lg:hover:flex-[4] transition-all duration-700 ease-in-out overflow-hidden bg-green-50 cursor-pointer border-b lg:border-b-0 lg:border-r border-green-200">
+
+                <div
+                    class="absolute -bottom-10 -right-5 text-[150px] lg:text-[200px] font-black text-green-900/5 pointer-events-none transform group-hover:-translate-y-6 group-hover:scale-110 transition-all duration-700 ease-in-out">
+                    3
+                </div>
+
+                <div class="absolute inset-0 p-6 lg:p-10 flex flex-col justify-end z-10">
+                    <div
+                        class="w-12 h-12 mb-4 rounded-full bg-green-200/50 border border-green-300 flex items-center justify-center text-green-700 shrink-0 backdrop-blur-sm">
+                        <span class="font-bold">03</span>
+                    </div>
+
+                    <div class="flex items-center gap-4">
+                        <h3 class="text-xl lg:text-3xl font-bold text-gray-900 whitespace-nowrap min-w-[200px]">
+                            [KBLI Client 3]
+                        </h3>
+                        <svg class="w-6 h-6 text-green-500 opacity-0 transform -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-700 ease-in-out shrink-0"
+                            fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                        </svg>
+                    </div>
+
+                    <div
+                        class="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-all duration-700 ease-in-out">
+                        <div class="overflow-hidden">
+                            <p
+                                class="pt-4 text-sm lg:text-lg text-gray-600 leading-relaxed min-w-[300px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 delay-100">
+                                Detail deskripsi untuk bidang usaha ketiga akan ditempatkan di sini.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                class="group relative flex-1 hover:flex-[3] lg:hover:flex-[4] transition-all duration-700 ease-in-out overflow-hidden bg-teal-50 cursor-pointer border-b lg:border-b-0 lg:border-r border-teal-200">
+
+                <div
+                    class="absolute -bottom-10 -right-5 text-[150px] lg:text-[200px] font-black text-teal-900/5 pointer-events-none transform group-hover:-translate-y-6 group-hover:scale-110 transition-all duration-700 ease-in-out">
+                    4
+                </div>
+
+                <div class="absolute inset-0 p-6 lg:p-10 flex flex-col justify-end z-10">
+                    <div
+                        class="w-12 h-12 mb-4 rounded-full bg-teal-200/50 border border-teal-300 flex items-center justify-center text-teal-700 shrink-0 backdrop-blur-sm">
+                        <span class="font-bold">04</span>
+                    </div>
+
+                    <div class="flex items-center gap-4">
+                        <h3 class="text-xl lg:text-3xl font-bold text-gray-900 whitespace-nowrap min-w-[200px]">
+                            [KBLI Client 4]
+                        </h3>
+                        <svg class="w-6 h-6 text-teal-500 opacity-0 transform -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-700 ease-in-out shrink-0"
+                            fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                        </svg>
+                    </div>
+
+                    <div
+                        class="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-all duration-700 ease-in-out">
+                        <div class="overflow-hidden">
+                            <p
+                                class="pt-4 text-sm lg:text-lg text-gray-600 leading-relaxed min-w-[300px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 delay-100">
+                                Detail deskripsi untuk bidang usaha keempat akan ditempatkan di sini.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                class="group relative flex-1 hover:flex-[3] lg:hover:flex-[4] transition-all duration-700 ease-in-out overflow-hidden bg-cyan-50 cursor-pointer">
+
+                <div
+                    class="absolute -bottom-10 -right-5 text-[150px] lg:text-[200px] font-black text-cyan-900/5 pointer-events-none transform group-hover:-translate-y-6 group-hover:scale-110 transition-all duration-700 ease-in-out">
+                    5
+                </div>
+
+                <div class="absolute inset-0 p-6 lg:p-10 flex flex-col justify-end z-10">
+                    <div
+                        class="w-12 h-12 mb-4 rounded-full bg-cyan-200/50 border border-cyan-300 flex items-center justify-center text-cyan-700 shrink-0 backdrop-blur-sm">
+                        <span class="font-bold">05</span>
+                    </div>
+
+                    <div class="flex items-center gap-4">
+                        <h3 class="text-xl lg:text-3xl font-bold text-gray-900 whitespace-nowrap min-w-[200px]">
+                            [KBLI Client 5]
+                        </h3>
+                        <svg class="w-6 h-6 text-cyan-500 opacity-0 transform -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-700 ease-in-out shrink-0"
+                            fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                        </svg>
+                    </div>
+
+                    <div
+                        class="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-all duration-700 ease-in-out">
+                        <div class="overflow-hidden">
+                            <p
+                                class="pt-4 text-sm lg:text-lg text-gray-600 leading-relaxed min-w-[300px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 delay-100">
+                                Detail deskripsi untuk bidang usaha kelima akan ditempatkan di sini.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </section>
 
-    <footer id="kontak" class="bg-green-950 text-green-200 py-12 ">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div>
-                <h3 class="text-white text-xl font-bold mb-4">PT. Bersama Jaya Lestari</h3>
-                <p class="text-sm">Solusi vendor terintegrasi yang inovatif dan berkelanjutan untuk berbagai sektor.
-                </p>
-            </div>
-            <div>
-                <h3 class="text-white text-lg font-bold mb-4">Kontak</h3>
-                <ul class="space-y-2 text-sm">
-                    <li>[085122333974]</li>
-                    <li>[bjlestari22@gmail.com]</li>
-                    <li>[Alamat Kantor]</li>
-                </ul>
-            </div>
-            <div>
-                <h3 class="text-white text-lg font-bold mb-4">Lokasi Kami</h3>
-                <div
-                    class="w-full h-48 rounded-xl overflow-hidden shadow-lg border border-green-800/50 bg-green-900/50">
-                    <iframe
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.66646695627!2d106.82496411537025!3d-6.175392395529452!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f5d2e764b12d%3A0x3d2ad6e1e0e9bcc8!2sMonumen%20Nasional!5e0!3m2!1sid!2sid!4v1670000000000!5m2!1sid!2sid"
-                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
-                        referrerpolicy="no-referrer-when-downgrade"
-                        class="grayscale contrast-125 opacity-90 hover:grayscale-0 hover:opacity-100 transition-all duration-500">
-                    </iframe>
+    <footer id="kontak" class="relative bg-green-950 text-green-200 pt-20 pb-10 overflow-hidden">
+
+        <div
+            class="absolute top-0 right-0 -mr-32 -mt-32 w-96 h-96 rounded-full bg-emerald-600/10 blur-3xl pointer-events-none">
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12">
+
+                <div class="md:col-span-5 lg:col-span-4">
+                    <div class="flex items-center gap-3 mb-6">
+                        <h3 class="text-white text-2xl font-extrabold tracking-tight">PT. Bersama Jaya Lestari</h3>
+                    </div>
+                    <p class="text-sm leading-relaxed text-green-100/80 tracking-wider mb-8 pr-4">
+                        Solusi vendor terintegrasi yang inovatif dan berkelanjutan. Berkomitmen menjadi mitra utama
+                        untuk mendukung operasional bisnis Anda di berbagai sektor strategis.
+                    </p>
+
+                    <div class="flex gap-4">
+                        <a href="#" target="_blank"
+                            class="w-10 h-10 rounded-full bg-green-900 border border-green-800 flex items-center justify-center text-green-400 hover:bg-emerald-500 hover:text-white hover:border-emerald-500 transition-all duration-300">
+                            <span class="sr-only">Instagram</span>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                            </svg>
+                        </a>
+
+                        <a href="#" target="_blank"
+                            class="w-10 h-10 rounded-full bg-green-900 border border-green-800 flex items-center justify-center text-green-400 hover:bg-emerald-500 hover:text-white hover:border-emerald-500 transition-all duration-300">
+                            <span class="sr-only">TikTok</span>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z" />
+                            </svg>
+                        </a>
+
+                        <a href="https://wa.me/6285122333974" target="_blank"
+                            class="w-10 h-10 rounded-full bg-green-900 border border-green-800 flex items-center justify-center text-green-400 hover:bg-emerald-500 hover:text-white hover:border-emerald-500 transition-all duration-300">
+                            <span class="sr-only">WhatsApp</span>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M12 2C6.48 2 2 6.48 2 12c0 2.17.69 4.18 1.83 5.82L2 22l4.18-1.83C7.82 21.31 9.83 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm4.5 13.5c-.25.68-1.45 1.25-2.02 1.33-.51.07-1.18.15-3.32-.74-2.58-1.07-4.22-3.73-4.35-3.9-.13-.18-1.04-1.39-1.04-2.65s.66-1.87.9-2.12c.24-.25.53-.31.7-.31s.35 0 .5.01c.16.01.38-.06.59.44.22.52.75 1.83.81 1.96.07.13.11.28.03.44-.08.16-.13.25-.26.39-.13.14-.28.32-.4.44-.14.15-.29.31-.13.59.16.28.71 1.18 1.53 1.92 1.06.96 1.94 1.25 2.22 1.39.28.14.44.11.6-.07.16-.18.7-.81.88-1.09.19-.28.37-.23.63-.14.26.09 1.66.78 1.94.92.28.14.47.21.54.33.06.12.06.68-.19 1.36z" />
+                            </svg>
+                        </a>
+                    </div>
                 </div>
+
+                <div class="md:col-span-3 lg:col-span-3">
+                    <h3 class="text-white text-lg font-bold mb-6 tracking-wide">Hubungi Kami</h3>
+                    <ul class="space-y-5 text-sm">
+
+                        <li class="flex items-center gap-4 group">
+                            <div
+                                class="flex-shrink-0 w-8 h-8 rounded bg-green-900 border border-green-800 flex items-center justify-center text-emerald-500 group-hover:bg-emerald-500 group-hover:text-white transition-colors">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <span class="text-green-100/80 hover:text-white transition-colors cursor-pointer">0851 2233
+                                3974</span>
+                        </li>
+
+                        <li class="flex items-center gap-4 group">
+                            <div
+                                class="flex-shrink-0 w-8 h-8 rounded bg-green-900 border border-green-800 flex items-center justify-center text-emerald-500 group-hover:bg-emerald-500 group-hover:text-white transition-colors">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <span
+                                class="text-green-100/80 hover:text-white transition-colors cursor-pointer">bjlestari22@gmail.com</span>
+                        </li>
+
+                        <li class="flex items-center gap-4 group">
+                            <div
+                                class="flex-shrink-0 w-8 h-8 rounded bg-green-900 border border-green-800 flex items-center justify-center text-emerald-500 group-hover:bg-emerald-500 group-hover:text-white transition-colors">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.243-4.243a8 8 0 1111.314 0z">
+                                    </path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                            </div>
+                            <span class="text-green-100/80 leading-relaxed">[Alamat Lengkap Kantor, Kota, Kode
+                                Pos]</span>
+                        </li>
+
+                    </ul>
+                </div>
+
+                <div class="md:col-span-4 lg:col-span-5">
+                    <h3 class="text-white text-lg font-bold mb-6 tracking-wide">Lokasi</h3>
+                    <div
+                        class="w-full h-56 rounded-2xl overflow-hidden shadow-2xl border border-green-800/80 bg-green-900/50 group">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.66646695627!2d106.82496411537025!3d-6.175392395529452!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f5d2e764b12d%3A0x3d2ad6e1e0e9bcc8!2sMonumen%20Nasional!5e0!3m2!1sid!2sid!4v1670000000000!5m2!1sid!2sid"
+                            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            class="opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700">
+                        </iframe>
+                    </div>
+                </div>
+
             </div>
         </div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-green-800 text-sm text-center">
-            &copy; {{ date('Y') }} PT. Bersama Jaya Lestari. All rights reserved.
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 z-10">
+            <div
+                class="pt-8 border-t border-green-800/60 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-sm text-green-100/60">
+                    © {{ date('Y') }} PT. Bersama Jaya Lestari. All rights reserved.
+                </p>
+                <div class="text-sm text-green-100/60 flex gap-6">
+                    <a href="#" class="hover:text-white transition-colors">Kebijakan Privasi</a>
+                    <a href="#" class="hover:text-white transition-colors">Syarat & Ketentuan</a>
+                </div>
+            </div>
         </div>
     </footer>
 
