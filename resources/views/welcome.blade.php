@@ -333,6 +333,7 @@
 
         @php
             $kbliGroups = [
+                // ... (Array KBLI tetap sama seperti sebelumnya, tidak ada yang berubah)
                 [
                     'number' => '01',
                     'title' => 'General Trading',
@@ -388,65 +389,60 @@
                 Lisensi Resmi
             </div>
             <h2 class="text-4xl font-extrabold text-green-950 sm:text-5xl">Bidang Usaha (KBLI)</h2>
-            <p class="mt-4 text-gray-600 tracking-wider">Arahkan kursor ke pilar di bawah untuk melihat cakupan layanan
-                kami.</p>
+            <p class="mt-4 text-gray-600 tracking-wider">Pilih pilar di bawah untuk melihat detail layanan kami.</p>
         </div>
 
-        {{--
-            [OPTIMASI KBLI]
-            Masalah utama laggy:
-            1. transition-all → diganti transition-[flex] (hanya animasikan flex-grow, bukan semua property)
-            2. group-hover:scale-110 pada <img> → dihapus (scale gambar besar sangat mahal; cukup overlay saja yang berubah)
-            3. backdrop-blur-sm pada icon → dihapus (blur effect berat, dipakai 5x sekaligus)
-            4. transition-all pada overlay & number → diganti transition-opacity / transition-transform
-            5. will-change ditambahkan pada elemen yang beranimasi agar browser promote ke GPU layer lebih awal
-        --}}
-        <div class="flex flex-col lg:flex-row w-full flex-1 min-h-[150vh] lg:min-h-[500px]">
+        <div class="flex flex-col lg:flex-row w-full flex-1 min-h-[150vh] lg:min-h-[500px]" id="kbli-container">
             @foreach ($kbliGroups as $item)
-                <div class="group relative flex-1 hover:flex-[3] lg:hover:flex-[4] transition-[flex] duration-700 ease-in-out overflow-hidden cursor-pointer border-b lg:border-b-0 lg:border-r border-gray-200/20 last:border-0"
+                {{-- PERUBAHAN PENTING PADA CLASS:
+                     1. Tambah class 'kbli-card' untuk target JavaScript
+                     2. Hover logic sekarang digabung dengan class '.is-active' via CSS custom
+                --}}
+                <div class="kbli-card group relative flex-1 transition-[flex] duration-700 ease-in-out overflow-hidden cursor-pointer border-b lg:border-b-0 lg:border-r border-gray-200/20 last:border-0"
                     style="will-change: flex;">
 
-                    {{-- Background image: tidak perlu scale saat hover, cukup overlay yang berubah --}}
                     <img src="{{ $item['image'] }}" alt="{{ $item['title'] }}"
                         class="absolute inset-0 w-full h-full object-cover object-center z-0" loading="lazy"
                         width="400" height="500">
 
-                    {{-- Dark Gradient Overlay: hanya animasi opacity, bukan semua property --}}
-                    <div class="absolute inset-0 z-[5] bg-black/60 group-hover:bg-black/45 transition-opacity duration-700 ease-in-out"
-                        style="will-change: opacity;">
-                    </div>
+                    {{-- Overlay gelap --}}
+                    <div class="kbli-overlay absolute inset-0 z-[5] bg-black/60 transition-opacity duration-700 ease-in-out"
+                        style="will-change: opacity;"></div>
 
-                    {{-- Big Background Number: hanya animasi transform --}}
-                    <div class="absolute -bottom-10 -right-5 text-[150px] lg:text-[200px] font-black text-white/5 pointer-events-none group-hover:-translate-y-6 transition-transform duration-700 ease-in-out z-10"
+                    {{-- Angka Latar Belakang --}}
+                    <div class="kbli-bg-num absolute -bottom-10 -right-5 text-[150px] lg:text-[200px] font-black text-white/5 pointer-events-none transition-transform duration-700 ease-in-out z-10"
                         style="will-change: transform;">
                         {{ intval($item['number']) }}
                     </div>
 
-                    {{-- Content Container --}}
                     <div class="absolute inset-0 p-6 lg:p-10 flex flex-col justify-end z-20">
-                        {{-- Icon: hapus backdrop-blur (berat), ganti dengan bg solid semi-transparent --}}
-                        <div
-                            class="w-12 h-12 mb-4 rounded-full {{ $item['circle_bg'] }} border flex items-center justify-center {{ $item['accent'] }} shrink-0">
-                            <span class="font-bold">{{ $item['number'] }}</span>
+                        {{-- Wrapper untuk Header (Ikon + Judul) agar rata sejajar di mobile --}}
+                        <div class="flex items-center justify-between w-full">
+                            <div class="flex flex-col lg:flex-row lg:items-center gap-2 lg:gap-4">
+                                <div
+                                    class="w-10 h-10 lg:w-12 lg:h-12 mb-2 lg:mb-0 rounded-full {{ $item['circle_bg'] }} border flex items-center justify-center {{ $item['accent'] }} shrink-0">
+                                    <span class="font-bold text-sm lg:text-base">{{ $item['number'] }}</span>
+                                </div>
+                                <h3 class="text-lg lg:text-3xl font-bold text-white whitespace-nowrap">
+                                    {{ $item['title'] }}
+                                </h3>
+                            </div>
+
+                            {{-- Indikator Panah (Muncul di Mobile, Hilang di Desktop) --}}
+                            <div
+                                class="lg:hidden w-8 h-8 rounded-full bg-white/10 flex items-center justify-center shrink-0 kbli-indicator transition-transform duration-500">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </div>
                         </div>
 
-                        {{-- Title --}}
-                        <div class="flex items-center gap-4">
-                            <h3 class="text-xl lg:text-3xl font-bold text-white whitespace-nowrap">
-                                {{ $item['title'] }}
-                            </h3>
-                            {{-- Hanya animasi opacity + transform, bukan transition-all --}}
-                            <svg class="w-6 h-6 {{ $item['accent'] }} opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-[opacity,transform] duration-700 ease-in-out shrink-0"
-                                style="will-change: opacity, transform;" fill="none" viewBox="0 0 24 24"
-                                stroke="currentColor" stroke-width="2.5">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                            </svg>
-                        </div>
-
-                        {{-- Hidden Details: grid-rows tidak bisa dicomposite GPU, pakai max-height instead --}}
+                        {{-- Hidden Details (KBLI & Deskripsi) --}}
                         <div
-                            class="overflow-hidden max-h-0 group-hover:max-h-40 transition-[max-height] duration-700 ease-in-out">
-                            <div class="pt-4 min-w-[280px] lg:min-w-[350px] opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-150"
+                            class="kbli-details overflow-hidden max-h-0 transition-[max-height] duration-700 ease-in-out">
+                            <div class="pt-4 lg:min-w-[350px] opacity-0 transition-opacity duration-500 delay-150 kbli-content"
                                 style="will-change: opacity;">
                                 <p class="text-xs font-bold {{ $item['accent'] }} uppercase tracking-widest mb-1">
                                     {{ $item['kbli'] }}
@@ -461,6 +457,57 @@
             @endforeach
         </div>
     </section>
+
+    {{-- CSS Khusus untuk Logic Active/Hover agar lebih terkontrol --}}
+    <style>
+        /* Logic untuk Desktop (Layar besar) - Tetap pakai Hover */
+        @media (min-width: 1024px) {
+            .kbli-card:hover {
+                flex: 4;
+            }
+
+            .kbli-card:hover .kbli-overlay {
+                background-color: rgba(0, 0, 0, 0.45);
+            }
+
+            .kbli-card:hover .kbli-bg-num {
+                transform: translateY(-24px);
+            }
+
+            .kbli-card:hover .kbli-details {
+                max-height: 10rem;
+            }
+
+            .kbli-card:hover .kbli-content {
+                opacity: 1;
+            }
+        }
+
+        /* Logic untuk Mobile (Class based via JS) */
+        .kbli-card.is-active {
+            flex: 3;
+        }
+
+        /* Di mobile, flex expand lebih besar */
+        .kbli-card.is-active .kbli-overlay {
+            background-color: rgba(0, 0, 0, 0.45);
+        }
+
+        .kbli-card.is-active .kbli-details {
+            max-height: 15rem;
+        }
+
+        /* Beri ruang ekstra untuk teks panjang di mobile */
+        .kbli-card.is-active .kbli-content {
+            opacity: 1;
+        }
+
+        .kbli-card.is-active .kbli-indicator {
+            transform: rotate(180deg);
+        }
+
+        /* Putar panah */
+    </style>
 
     <footer id="kontak" class="relative bg-green-950 text-green-200 pt-20 pb-10 overflow-hidden">
 
@@ -720,6 +767,37 @@
                 h3.style.transform = '';
             }
         }
+
+        // Script untuk Interaksi KBLI Accordion (Khusus Layar Sentuh/Mobile)
+        document.addEventListener('DOMContentLoaded', () => {
+            const kbliCards = document.querySelectorAll('.kbli-card');
+
+            kbliCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    // Deteksi jika user berada di layar mobile (lebar < 1024px)
+                    if (window.innerWidth < 1024) {
+                        // Cek apakah kartu yang di-klik sudah aktif
+                        const isActive = this.classList.contains('is-active');
+
+                        // Tutup semua kartu terlebih dahulu
+                        kbliCards.forEach(c => c.classList.remove('is-active'));
+
+                        // Jika kartu yang di-klik sebelumnya belum aktif, maka aktifkan
+                        if (!isActive) {
+                            this.classList.add('is-active');
+
+                            // Opsional: Gulir halus layar agar kartu yang terbuka berada di tengah pandangan
+                            setTimeout(() => {
+                                this.scrollIntoView({
+                                    behavior: 'smooth',
+                                    block: 'center'
+                                });
+                            }, 300); // Delay sedikit menunggu animasi expand selesai
+                        }
+                    }
+                });
+            });
+        });
     </script>
 
 </body>
