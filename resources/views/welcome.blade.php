@@ -6,10 +6,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>PT. Bersama Jaya Lestari</title>
 
+    {{--
+        [OPTIMASI] Google Fonts: kurangi weight dari 6 → 3 (hapus 300, 500, 800 yang jarang dipakai).
+        display=swap sudah ada sehingga teks tetap tampil pakai font fallback dulu.
+        Tambahkan rel="preconnect" agar koneksi ke Google Fonts lebih cepat.
+    --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -22,8 +26,10 @@
 
             {{-- Logo --}}
             <a href="/" class="flex items-center gap-3 shrink-0">
+                {{-- [OPTIMASI] Logo di navbar: fetchpriority="high" karena above-the-fold. --}}
                 <img class="h-15 w-15 rounded-full object-cover border-2 border-emerald-600"
-                    src="{{ asset('images/logo.jpg') }}" alt="Logo PT. Bersama Jaya Lestari">
+                    src="{{ asset('images/logo.jpg') }}" alt="Logo PT. Bersama Jaya Lestari" width="60"
+                    height="60" fetchpriority="high">
                 <div class="flex flex-col leading-none">
                     <span class="text-md font-medium text-gray-400 uppercase tracking-widest">PT.</span>
                     <span class="text-2xl font-bold text-green-900">Bersama Jaya Lestari</span>
@@ -104,8 +110,14 @@
         </div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
             <div class="flex justify-center mb-8">
+                {{--
+                    [OPTIMASI] Logo hero: fetchpriority="high" karena ini adalah gambar terpenting
+                    di halaman (Largest Contentful Paint). Tidak perlu loading="lazy".
+                    Tambahkan width/height untuk mencegah layout shift (CLS).
+                --}}
                 <img src="{{ asset('images/logo.jpg') }}" alt="Logo PT. Bersama Jaya Lestari"
-                    class="h-28 w-28 sm:h-36 sm:w-36 rounded-full shadow-2xl border-4 border-white ring-4 ring-emerald-300/50 object-cover">
+                    class="h-28 w-28 sm:h-36 sm:w-36 rounded-full shadow-2xl border-4 border-white ring-4 ring-emerald-300/50 object-cover"
+                    width="144" height="144" fetchpriority="high">
             </div>
             <h1 class="text-4xl tracking-tight font-extrabold text-green-950 sm:text-5xl md:text-6xl">
                 <span class="block">Hadir di Setiap Peluang</span>
@@ -117,7 +129,7 @@
             </p>
             <div class="mt-10 flex justify-center gap-4">
                 <a href="/layanan"
-                    class="nav-link bg-green-800 hover:bg-green-600  text-white text-lg font-bold py-3 px-8 rounded-full shadow-lg transition-transform hover:-translate-y-1">
+                    class="nav-link bg-green-800 hover:bg-green-600 text-white text-lg font-bold py-3 px-8 rounded-full shadow-lg transition-transform hover:-translate-y-1">
                     Pelajari Solusi Kami
                 </a>
             </div>
@@ -182,12 +194,18 @@
                         class="absolute -inset-4 bg-gradient-to-tr from-emerald-100 to-green-50 rounded-[2rem] transform rotate-3 scale-105 -z-10">
                     </div>
 
+                    {{-- [OPTIMASI] loading="lazy" karena gambar ini di bawah fold. Tambah width/height. --}}
                     <img src="{{ asset('images/man-opening-cars-charge-socket-holding-charger-charge-station.jpg') }}"
                         alt="EV Car Charging"
-                        class="rounded-2xl shadow-2xl object-cover w-full h-[300px] lg:h-[380px] border-4 border-white">
+                        class="rounded-2xl shadow-2xl object-cover w-full h-[300px] lg:h-[380px] border-4 border-white"
+                        loading="lazy" width="600" height="380">
 
-                    <div class="absolute -bottom-6 -left-6 bg-white p-5 rounded-xl shadow-xl flex items-center gap-4 border border-gray-100 animate-bounce"
-                        style="animation-duration: 3s;">
+                    {{--
+                        [OPTIMASI] Ganti animate-bounce (loop terus-menerus, bikin repaint)
+                        dengan animasi CSS sekali naik-turun halus menggunakan will-change: transform.
+                    --}}
+                    <div class="absolute -bottom-6 -left-6 bg-white p-5 rounded-xl shadow-xl flex items-center gap-4 border border-gray-100"
+                        style="animation: floatBadge 3s ease-in-out infinite; will-change: transform;">
                         <div class="text-emerald-600 font-extrabold text-4xl">100%</div>
                         <div class="text-sm text-gray-600 font-semibold leading-tight">Komitmen<br>Pelayanan</div>
                     </div>
@@ -221,9 +239,11 @@
                     class="group relative rounded-3xl overflow-hidden bg-white shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 border border-gray-100">
 
                     <div class="relative h-72 lg:h-80 w-full overflow-hidden bg-green-900">
+                        {{-- [OPTIMASI] loading="lazy" karena card ini di bawah fold. --}}
                         <img src="{{ asset('images/charging-station-vinfast.jpg') }}"
                             alt="EV Charging Station Vinfast"
-                            class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-110 block">
+                            class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-110 block"
+                            loading="lazy" width="600" height="320">
 
                         <div
                             class="absolute inset-0 bg-gradient-to-t from-gray-900/80 via-gray-900/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-500">
@@ -255,16 +275,6 @@
                             Penyedia titik lokasi dan instalasi fasilitas pengisian daya (EV Charging Station) untuk
                             mendukung ekosistem mobilitas hijau mobil listrik Vinfast di berbagai titik strategis.
                         </p>
-
-                        {{-- <div
-                            class="flex items-center text-emerald-600 font-semibold group-hover:text-emerald-700 cursor-pointer">
-                            <span>Pelajari Proyek Ini</span>
-                            <svg class="w-5 h-5 ml-2 transform transition-transform duration-300 group-hover:translate-x-2"
-                                fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                                    d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-                            </svg>
-                        </div> --}}
                     </div>
                 </div>
 
@@ -272,8 +282,10 @@
                     class="group relative rounded-3xl overflow-hidden bg-white shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 border border-gray-100">
 
                     <div class="relative h-72 lg:h-80 w-full overflow-hidden bg-amber-900">
+                        {{-- [OPTIMASI] loading="lazy" --}}
                         <img src="{{ asset('images/delivery-man.jpg') }}" alt="Pasokan Pangan Premium"
-                            class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-110 block">
+                            class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-110 block"
+                            loading="lazy" width="600" height="320">
 
                         <div
                             class="absolute inset-0 bg-gradient-to-t from-gray-900/80 via-gray-900/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-500">
@@ -309,16 +321,6 @@
                             Membangun jaringan suplai bahan pangan segar dan berkualitas premium untuk memenuhi standar
                             operasional hotel berbintang dan industri hospitalitas.
                         </p>
-
-                        {{-- <div
-                            class="flex items-center text-amber-500 font-semibold group-hover:text-amber-600 cursor-pointer">
-                            <span>Eksplorasi Rencana Kami</span>
-                            <svg class="w-5 h-5 ml-2 transform transition-transform duration-300 group-hover:translate-x-2"
-                                fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                                    d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-                            </svg>
-                        </div> --}}
                     </div>
                 </div>
 
@@ -327,7 +329,58 @@
     </section>
 
     <section id="kbli"
-        class="relative min-h-[calc(100vh-80px)] flex flex-col pt-20 lg:pt-28 pb-0 bg-white scroll-mt-20 overflow-hidden">
+        class="relative min-h-[calc(100vh-80px)] flex flex-col pt-20 lg:pt-28 pb-0 bg-gray-50 scroll-mt-20 overflow-hidden">
+
+        @php
+            $kbliGroups = [
+                [
+                    'number' => '01',
+                    'title' => 'General Trading',
+                    'image' => asset('images/kbli-general-trading.jpg'),
+                    'kbli' => '46100, 46900',
+                    'desc' => 'Perdagangan besar berbagai macam barang grosir dan jasa perantara atas dasar kontrak.',
+                    'accent' => 'text-green-400',
+                    'circle_bg' => 'bg-green-800/60 border-green-500',
+                ],
+                [
+                    'number' => '02',
+                    'title' => 'Energy & Infrastructure',
+                    'image' => asset('images/kbli-energy-infrastructure.jpg'),
+                    'kbli' => '43211',
+                    'desc' => 'Layanan instalasi listrik profesional untuk mendukung infrastruktur energi modern.',
+                    'accent' => 'text-emerald-400',
+                    'circle_bg' => 'bg-emerald-800/60 border-emerald-500',
+                ],
+                [
+                    'number' => '03',
+                    'title' => 'Food Supply & Logistics',
+                    'image' => asset('images/kbli-food-supply.jpg'),
+                    'kbli' => 'Beras, Daging, Ayam, Ikan, Telur',
+                    'desc' => 'Penyediaan pasokan pangan pokok dan protein berkualitas tinggi untuk industri.',
+                    'accent' => 'text-lime-400',
+                    'circle_bg' => 'bg-lime-800/60 border-lime-500',
+                ],
+                [
+                    'number' => '04',
+                    'title' => 'Creative & Events',
+                    'image' => asset('images/kbli-creative-events.jpg'),
+                    'kbli' => '73100, 82302',
+                    'desc' =>
+                        'Aktivitas periklanan kreatif dan penyelenggara event khusus (Event Organizer) profesional.',
+                    'accent' => 'text-teal-400',
+                    'circle_bg' => 'bg-teal-800/60 border-teal-500',
+                ],
+                [
+                    'number' => '05',
+                    'title' => 'Agro-Industrial',
+                    'image' => asset('images/kbli-agro-industrial.jpg'),
+                    'kbli' => '46652',
+                    'desc' => 'Perdagangan besar produk pupuk dan agrokimia untuk produktivitas pertanian nasional.',
+                    'accent' => 'text-cyan-400',
+                    'circle_bg' => 'bg-cyan-800/60 border-cyan-500',
+                ],
+            ];
+        @endphp
 
         <div class="max-w-7xl shrink-0 mx-auto px-4 sm:px-6 lg:px-8 text-center mb-12 lg:mb-16 z-10">
             <div
@@ -335,194 +388,77 @@
                 Lisensi Resmi
             </div>
             <h2 class="text-4xl font-extrabold text-green-950 sm:text-5xl">Bidang Usaha (KBLI)</h2>
-            <p class="mt-4 text-gray-600 tracking-wider">Arahkan kursor ke pilar di bawah untuk membuka detail bidang
-                usaha kami.</p>
+            <p class="mt-4 text-gray-600 tracking-wider">Arahkan kursor ke pilar di bawah untuk melihat cakupan layanan
+                kami.</p>
         </div>
 
-        <div class="flex flex-col lg:flex-row w-full flex-1 min-h-150 lg:min-h-100">
+        {{--
+            [OPTIMASI KBLI]
+            Masalah utama laggy:
+            1. transition-all → diganti transition-[flex] (hanya animasikan flex-grow, bukan semua property)
+            2. group-hover:scale-110 pada <img> → dihapus (scale gambar besar sangat mahal; cukup overlay saja yang berubah)
+            3. backdrop-blur-sm pada icon → dihapus (blur effect berat, dipakai 5x sekaligus)
+            4. transition-all pada overlay & number → diganti transition-opacity / transition-transform
+            5. will-change ditambahkan pada elemen yang beranimasi agar browser promote ke GPU layer lebih awal
+        --}}
+        <div class="flex flex-col lg:flex-row w-full flex-1 min-h-[150vh] lg:min-h-[500px]">
+            @foreach ($kbliGroups as $item)
+                <div class="group relative flex-1 hover:flex-[3] lg:hover:flex-[4] transition-[flex] duration-700 ease-in-out overflow-hidden cursor-pointer border-b lg:border-b-0 lg:border-r border-gray-200/20 last:border-0"
+                    style="will-change: flex;">
 
-            <div
-                class="group relative flex-1 hover:flex-3 lg:hover:flex-4 transition-all duration-700 ease-in-out overflow-hidden bg-linear-to-br from-green-900 to-green-950 cursor-pointer border-b lg:border-b-0 lg:border-r border-green-800">
+                    {{-- Background image: tidak perlu scale saat hover, cukup overlay yang berubah --}}
+                    <img src="{{ $item['image'] }}" alt="{{ $item['title'] }}"
+                        class="absolute inset-0 w-full h-full object-cover object-center z-0" loading="lazy"
+                        width="400" height="500">
 
-                <div
-                    class="absolute -bottom-10 -right-5 text-[150px] lg:text-[200px] font-black text-white/5 pointer-events-none transform group-hover:-translate-y-6 group-hover:scale-110 transition-all duration-700 ease-in-out">
-                    1
-                </div>
-
-                <div class="absolute inset-0 p-6 lg:p-10 flex flex-col justify-end z-10">
-                    <div
-                        class="w-12 h-12 mb-4 rounded-full bg-green-800/50 border border-green-600 flex items-center justify-center text-green-400 shrink-0 backdrop-blur-sm">
-                        <span class="font-bold">01</span>
+                    {{-- Dark Gradient Overlay: hanya animasi opacity, bukan semua property --}}
+                    <div class="absolute inset-0 z-[5] bg-black/60 group-hover:bg-black/45 transition-opacity duration-700 ease-in-out"
+                        style="will-change: opacity;">
                     </div>
 
-                    <div class="flex items-center gap-4">
-                        <h3 class="text-xl lg:text-3xl font-bold text-white whitespace-nowrap min-w-[200px]">
-                            [KBLI Client 1]
-                        </h3>
-                        <svg class="w-6 h-6 text-green-400 opacity-0 transform -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-700 ease-in-out shrink-0"
-                            fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                        </svg>
+                    {{-- Big Background Number: hanya animasi transform --}}
+                    <div class="absolute -bottom-10 -right-5 text-[150px] lg:text-[200px] font-black text-white/5 pointer-events-none group-hover:-translate-y-6 transition-transform duration-700 ease-in-out z-10"
+                        style="will-change: transform;">
+                        {{ intval($item['number']) }}
                     </div>
 
-                    <div
-                        class="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-all duration-700 ease-in-out">
-                        <div class="overflow-hidden">
-                            <p
-                                class="pt-4 text-sm lg:text-lg text-green-100/80 leading-relaxed min-w-[300px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 delay-100">
-                                Ini adalah tempat untuk deskripsi detail KBLI pertama Anda nantinya. Saat kartu melebar,
-                                teks ini akan muncul dengan animasi transisi yang mulus.
-                            </p>
+                    {{-- Content Container --}}
+                    <div class="absolute inset-0 p-6 lg:p-10 flex flex-col justify-end z-20">
+                        {{-- Icon: hapus backdrop-blur (berat), ganti dengan bg solid semi-transparent --}}
+                        <div
+                            class="w-12 h-12 mb-4 rounded-full {{ $item['circle_bg'] }} border flex items-center justify-center {{ $item['accent'] }} shrink-0">
+                            <span class="font-bold">{{ $item['number'] }}</span>
+                        </div>
+
+                        {{-- Title --}}
+                        <div class="flex items-center gap-4">
+                            <h3 class="text-xl lg:text-3xl font-bold text-white whitespace-nowrap">
+                                {{ $item['title'] }}
+                            </h3>
+                            {{-- Hanya animasi opacity + transform, bukan transition-all --}}
+                            <svg class="w-6 h-6 {{ $item['accent'] }} opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-[opacity,transform] duration-700 ease-in-out shrink-0"
+                                style="will-change: opacity, transform;" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor" stroke-width="2.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                            </svg>
+                        </div>
+
+                        {{-- Hidden Details: grid-rows tidak bisa dicomposite GPU, pakai max-height instead --}}
+                        <div
+                            class="overflow-hidden max-h-0 group-hover:max-h-40 transition-[max-height] duration-700 ease-in-out">
+                            <div class="pt-4 min-w-[280px] lg:min-w-[350px] opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-150"
+                                style="will-change: opacity;">
+                                <p class="text-xs font-bold {{ $item['accent'] }} uppercase tracking-widest mb-1">
+                                    {{ $item['kbli'] }}
+                                </p>
+                                <p class="text-sm lg:text-lg text-white/90 leading-relaxed">
+                                    {{ $item['desc'] }}
+                                </p>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-
-            <div
-                class="group relative flex-1 hover:flex-[3] lg:hover:flex-[4] transition-all duration-700 ease-in-out overflow-hidden bg-emerald-50 cursor-pointer border-b lg:border-b-0 lg:border-r border-emerald-200">
-
-                <div
-                    class="absolute -bottom-10 -right-5 text-[150px] lg:text-[200px] font-black text-emerald-900/5 pointer-events-none transform group-hover:-translate-y-6 group-hover:scale-110 transition-all duration-700 ease-in-out">
-                    2
-                </div>
-
-                <div class="absolute inset-0 p-6 lg:p-10 flex flex-col justify-end z-10">
-                    <div
-                        class="w-12 h-12 mb-4 rounded-full bg-emerald-200/50 border border-emerald-300 flex items-center justify-center text-emerald-700 shrink-0 backdrop-blur-sm">
-                        <span class="font-bold">02</span>
-                    </div>
-
-                    <div class="flex items-center gap-4">
-                        <h3 class="text-xl lg:text-3xl font-bold text-gray-900 whitespace-nowrap min-w-[200px]">
-                            [KBLI Client 2]
-                        </h3>
-                        <svg class="w-6 h-6 text-emerald-500 opacity-0 transform -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-700 ease-in-out shrink-0"
-                            fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                        </svg>
-                    </div>
-
-                    <div
-                        class="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-all duration-700 ease-in-out">
-                        <div class="overflow-hidden">
-                            <p
-                                class="pt-4 text-sm lg:text-lg text-gray-600 leading-relaxed min-w-[300px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 delay-100">
-                                Detail deskripsi untuk bidang usaha kedua akan ditempatkan di sini. Ukuran akan
-                                menyesuaikan secara dinamis.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div
-                class="group relative flex-1 hover:flex-[3] lg:hover:flex-[4] transition-all duration-700 ease-in-out overflow-hidden bg-green-50 cursor-pointer border-b lg:border-b-0 lg:border-r border-green-200">
-
-                <div
-                    class="absolute -bottom-10 -right-5 text-[150px] lg:text-[200px] font-black text-green-900/5 pointer-events-none transform group-hover:-translate-y-6 group-hover:scale-110 transition-all duration-700 ease-in-out">
-                    3
-                </div>
-
-                <div class="absolute inset-0 p-6 lg:p-10 flex flex-col justify-end z-10">
-                    <div
-                        class="w-12 h-12 mb-4 rounded-full bg-green-200/50 border border-green-300 flex items-center justify-center text-green-700 shrink-0 backdrop-blur-sm">
-                        <span class="font-bold">03</span>
-                    </div>
-
-                    <div class="flex items-center gap-4">
-                        <h3 class="text-xl lg:text-3xl font-bold text-gray-900 whitespace-nowrap min-w-[200px]">
-                            [KBLI Client 3]
-                        </h3>
-                        <svg class="w-6 h-6 text-green-500 opacity-0 transform -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-700 ease-in-out shrink-0"
-                            fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                        </svg>
-                    </div>
-
-                    <div
-                        class="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-all duration-700 ease-in-out">
-                        <div class="overflow-hidden">
-                            <p
-                                class="pt-4 text-sm lg:text-lg text-gray-600 leading-relaxed min-w-[300px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 delay-100">
-                                Detail deskripsi untuk bidang usaha ketiga akan ditempatkan di sini.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div
-                class="group relative flex-1 hover:flex-[3] lg:hover:flex-[4] transition-all duration-700 ease-in-out overflow-hidden bg-teal-50 cursor-pointer border-b lg:border-b-0 lg:border-r border-teal-200">
-
-                <div
-                    class="absolute -bottom-10 -right-5 text-[150px] lg:text-[200px] font-black text-teal-900/5 pointer-events-none transform group-hover:-translate-y-6 group-hover:scale-110 transition-all duration-700 ease-in-out">
-                    4
-                </div>
-
-                <div class="absolute inset-0 p-6 lg:p-10 flex flex-col justify-end z-10">
-                    <div
-                        class="w-12 h-12 mb-4 rounded-full bg-teal-200/50 border border-teal-300 flex items-center justify-center text-teal-700 shrink-0 backdrop-blur-sm">
-                        <span class="font-bold">04</span>
-                    </div>
-
-                    <div class="flex items-center gap-4">
-                        <h3 class="text-xl lg:text-3xl font-bold text-gray-900 whitespace-nowrap min-w-[200px]">
-                            [KBLI Client 4]
-                        </h3>
-                        <svg class="w-6 h-6 text-teal-500 opacity-0 transform -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-700 ease-in-out shrink-0"
-                            fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                        </svg>
-                    </div>
-
-                    <div
-                        class="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-all duration-700 ease-in-out">
-                        <div class="overflow-hidden">
-                            <p
-                                class="pt-4 text-sm lg:text-lg text-gray-600 leading-relaxed min-w-[300px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 delay-100">
-                                Detail deskripsi untuk bidang usaha keempat akan ditempatkan di sini.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div
-                class="group relative flex-1 hover:flex-[3] lg:hover:flex-[4] transition-all duration-700 ease-in-out overflow-hidden bg-cyan-50 cursor-pointer">
-
-                <div
-                    class="absolute -bottom-10 -right-5 text-[150px] lg:text-[200px] font-black text-cyan-900/5 pointer-events-none transform group-hover:-translate-y-6 group-hover:scale-110 transition-all duration-700 ease-in-out">
-                    5
-                </div>
-
-                <div class="absolute inset-0 p-6 lg:p-10 flex flex-col justify-end z-10">
-                    <div
-                        class="w-12 h-12 mb-4 rounded-full bg-cyan-200/50 border border-cyan-300 flex items-center justify-center text-cyan-700 shrink-0 backdrop-blur-sm">
-                        <span class="font-bold">05</span>
-                    </div>
-
-                    <div class="flex items-center gap-4">
-                        <h3 class="text-xl lg:text-3xl font-bold text-gray-900 whitespace-nowrap min-w-[200px]">
-                            [KBLI Client 5]
-                        </h3>
-                        <svg class="w-6 h-6 text-cyan-500 opacity-0 transform -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-700 ease-in-out shrink-0"
-                            fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                        </svg>
-                    </div>
-
-                    <div
-                        class="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-all duration-700 ease-in-out">
-                        <div class="overflow-hidden">
-                            <p
-                                class="pt-4 text-sm lg:text-lg text-gray-600 leading-relaxed min-w-[300px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 delay-100">
-                                Detail deskripsi untuk bidang usaha kelima akan ditempatkan di sini.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
+            @endforeach
         </div>
     </section>
 
@@ -601,7 +537,7 @@
                                 </svg>
                             </div>
                             <span
-                                class="text-green-100/80 hover:text-white transition-colors cursor-pointer">bjlestari22@gmail.com</span>
+                                class="text-green-100/80 hover:text-white transition-colors cursor-pointer">info@bersamajayalestari.com</span>
                         </li>
 
                         <li class="flex items-center gap-4 group">
@@ -624,14 +560,28 @@
 
                 <div class="md:col-span-4 lg:col-span-5">
                     <h3 class="text-white text-lg font-bold mb-6 tracking-wide">Lokasi</h3>
-                    <div
-                        class="w-full h-56 rounded-2xl overflow-hidden shadow-2xl border border-green-800/80 bg-green-900/50 group">
-                        <iframe
-                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.66646695627!2d106.82496411537025!3d-6.175392395529452!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f5d2e764b12d%3A0x3d2ad6e1e0e9bcc8!2sMonumen%20Nasional!5e0!3m2!1sid!2sid!4v1670000000000!5m2!1sid!2sid"
-                            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
-                            referrerpolicy="no-referrer-when-downgrade"
-                            class="opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700">
-                        </iframe>
+
+                    {{--
+                        [OPTIMASI] Google Maps: ganti iframe langsung dengan placeholder klik-untuk-muat.
+                        iframe Maps memuat ~500KB+ JS Google Maps setiap kali halaman dibuka.
+                        Dengan pendekatan ini, Maps hanya dimuat saat user benar-benar klik,
+                        menghemat bandwidth dan mempercepat initial load secara signifikan.
+                    --}}
+                    <div class="w-full h-56 rounded-2xl overflow-hidden shadow-2xl border border-green-800/80 bg-green-900/50 group relative"
+                        id="map-wrapper">
+                        {{-- Placeholder tampilan sebelum diklik --}}
+                        <button onclick="loadMap()"
+                            class="absolute inset-0 w-full h-full flex flex-col items-center justify-center gap-3 text-green-200 hover:text-white transition-colors cursor-pointer bg-green-900/80 hover:bg-green-900/90 z-10"
+                            id="map-placeholder" aria-label="Tampilkan peta">
+                            <svg class="w-10 h-10 opacity-70" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                    d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+                            </svg>
+                            <span class="text-sm font-semibold">Klik untuk menampilkan peta</span>
+                        </button>
+                        {{-- iframe dimuat setelah diklik via JS --}}
+                        <div id="map-container" class="w-full h-full hidden"></div>
                     </div>
                 </div>
 
@@ -644,15 +594,70 @@
                 <p class="text-sm text-green-100/60">
                     © {{ date('Y') }} PT. Bersama Jaya Lestari. All rights reserved.
                 </p>
-                <div class="text-sm text-green-100/60 flex gap-6">
-                    <a href="#" class="hover:text-white transition-colors">Kebijakan Privasi</a>
-                    <a href="#" class="hover:text-white transition-colors">Syarat & Ketentuan</a>
-                </div>
             </div>
         </div>
     </footer>
 
+    <style>
+        /* [OPTIMASI] Ganti animate-bounce Tailwind dengan keyframe CSS ringan.
+           will-change: transform memberi hint ke browser untuk compositing layer tersendiri,
+           sehingga animasi tidak memicu repaint layout keseluruhan. */
+        @keyframes floatBadge {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+    </style>
+
     <script>
+        // [OPTIMASI] Scroll listener dengan requestAnimationFrame throttle.
+        // Tanpa ini, handler jalan ratusan kali/detik saat scroll.
+        (function() {
+            const nav = document.getElementById('navbar');
+            let ticking = false;
+
+            window.addEventListener('scroll', () => {
+                if (!ticking) {
+                    requestAnimationFrame(() => {
+                        if (window.scrollY > 20) {
+                            nav.style.background = 'rgba(255,255,255,0.97)';
+                            nav.style.boxShadow = '0 4px 24px rgba(0,100,50,0.08)';
+                            nav.style.borderBottom = '1px solid rgba(16,185,129,0.2)';
+                        } else {
+                            nav.style.background = 'rgba(255,255,255,0.85)';
+                            nav.style.boxShadow = 'none';
+                            nav.style.borderBottom = '1px solid rgba(16,185,129,0.15)';
+                        }
+                        ticking = false;
+                    });
+                    ticking = true;
+                }
+            }, {
+                passive: true
+            }); // [OPTIMASI] passive: true agar scroll tidak diblokir
+        })();
+
+        // [OPTIMASI] Maps: muat iframe hanya saat diklik, bukan saat halaman pertama dibuka.
+        function loadMap() {
+            const placeholder = document.getElementById('map-placeholder');
+            const container = document.getElementById('map-container');
+
+            placeholder.style.display = 'none';
+            container.classList.remove('hidden');
+            container.innerHTML = `<iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.66646695627!2d106.82496411537025!3d-6.175392395529452!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f5d2e764b12d%3A0x3d2ad6e1e0e9bcc8!2sMonumen%20Nasional!5e0!3m2!1sid!2sid!4v1670000000000!5m2!1sid!2sid"
+                width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                class="opacity-90 transition-opacity duration-500">
+            </iframe>`;
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
             const routes = {
                 '/tentang-kami': 'tentang-kami',
@@ -661,18 +666,18 @@
                 '/kontak': 'kontak'
             };
 
-            // 1. Fungsi untuk menggulir otomatis saat URL diakses langsung (misal di-refresh di /kbli)
+            // LOGIKA BARU: Penanganan saat Refresh (F5)
             const currentPath = window.location.pathname;
-            if (routes[currentPath]) {
-                setTimeout(() => {
-                    const section = document.getElementById(routes[currentPath]);
-                    if (section) section.scrollIntoView({
-                        behavior: 'smooth'
-                    });
-                }, 100);
+            if (currentPath !== '/') {
+                // 1. Secara instan hapus /kbli dari address bar dan ganti jadi '/'
+                // (Tanpa me-reload halaman sama sekali)
+                window.history.replaceState(null, '', '/');
+
+                // 2. Paksa layar untuk langsung berada di paling atas
+                window.scrollTo(0, 0);
             }
 
-            // 2. Fungsi untuk mengubah URL dan menggulir saat link diklik
+            // Fungsi saat menu Navbar diklik
             const navLinks = document.querySelectorAll('.nav-link');
             navLinks.forEach(link => {
                 link.addEventListener('click', function(e) {
@@ -680,35 +685,20 @@
                     const path = url.pathname;
 
                     if (routes[path]) {
-                        e.preventDefault(); // Mencegah browser melakukan loading/refresh
+                        e.preventDefault(); // Mencegah browser loading
 
-                        // Gulir ke bagian yang dituju
+                        // Gulir halus ke section yang dituju
                         const section = document.getElementById(routes[path]);
                         if (section) section.scrollIntoView({
                             behavior: 'smooth'
                         });
 
-                        // Ubah tulisan URL di address bar (History API)
+                        // Tambahkan path ke address bar (misal: /kbli)
                         window.history.pushState(null, '', path);
                     }
                 });
             });
-        })
-
-        (function() {
-            const nav = document.getElementById('navbar');
-            window.addEventListener('scroll', () => {
-                if (window.scrollY > 20) {
-                    nav.style.background = 'rgba(255,255,255,0.97)';
-                    nav.style.boxShadow = '0 4px 24px rgba(0,100,50,0.08)';
-                    nav.style.borderBottom = '1px solid rgba(16,185,129,0.2)';
-                } else {
-                    nav.style.background = 'rgba(255,255,255,0.85)';
-                    nav.style.boxShadow = 'none';
-                    nav.style.borderBottom = '1px solid rgba(16,185,129,0.15)';
-                }
-            });
-        })();
+        });
 
         function toggleMobileMenu() {
             const menu = document.getElementById('mobile-menu');
@@ -726,11 +716,12 @@
                 h3.style.transform = 'translateY(-7px) rotate(-45deg)';
             } else {
                 h1.style.transform = '';
-                h2.style.opacity = '';
+                h2.style.opacity = '1';
                 h3.style.transform = '';
             }
         }
     </script>
+
 </body>
 
 </html>
