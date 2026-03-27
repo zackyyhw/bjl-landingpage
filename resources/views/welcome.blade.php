@@ -31,7 +31,7 @@
                     src="{{ asset('images/logo.jpg') }}" alt="Logo PT. Bersama Jaya Lestari" width="60"
                     height="60" fetchpriority="high">
                 <div class="flex flex-col leading-none">
-                    <span class="text-md font-medium text-gray-400 uppercase tracking-widest">PT.</span>
+                    <span class="text-md font-bold text-gray-600 uppercase tracking-widest">PT.</span>
                     <span class="text-2xl font-bold text-green-900">Bersama Jaya Lestari</span>
                 </div>
             </a>
@@ -39,19 +39,19 @@
             {{-- Desktop Links --}}
             <div class="hidden md:flex items-center gap-1">
                 <a href="/tentang-kami"
-                    class="nav-link relative text-gray-500 hover:text-green-800 text-sm font-medium px-4 py-2 rounded-lg hover:bg-emerald-50 transition-all duration-200 group">
+                    class="nav-link relative text-gray-600 hover:text-green-800 text-sm font-bold px-4 py-2 rounded-lg hover:bg-emerald-50 transition-all duration-200 group">
                     Tentang Kami
                     <span
                         class="absolute bottom-1 left-4 right-4 h-[2px] bg-emerald-500 rounded-full scale-x-0 group-hover:scale-x-100 transition-transform duration-250 origin-left"></span>
                 </a>
                 <a href="/layanan"
-                    class="nav-link relative text-gray-500 hover:text-green-800 text-sm font-medium px-4 py-2 rounded-lg hover:bg-emerald-50 transition-all duration-200 group">
+                    class="nav-link relative text-gray-600 hover:text-green-800 text-sm font-bold px-4 py-2 rounded-lg hover:bg-emerald-50 transition-all duration-200 group">
                     Sektor Layanan
                     <span
                         class="absolute bottom-1 left-4 right-4 h-[2px] bg-emerald-500 rounded-full scale-x-0 group-hover:scale-x-100 transition-transform duration-250 origin-left"></span>
                 </a>
                 <a href="/kbli"
-                    class="nav-link relative text-gray-500 hover:text-green-800 text-sm font-medium px-4 py-2 rounded-lg hover:bg-emerald-50 transition-all duration-200 group">
+                    class="nav-link relative text-gray-600 hover:text-green-800 text-sm font-bold px-4 py-2 rounded-lg hover:bg-emerald-50 transition-all duration-200 group">
                     KBLI
                     <span
                         class="absolute bottom-1 left-4 right-4 h-[2px] bg-emerald-500 rounded-full scale-x-0 group-hover:scale-x-100 transition-transform duration-250 origin-left"></span>
@@ -584,7 +584,7 @@
                                 </svg>
                             </div>
                             <span
-                                class="text-green-100/80 hover:text-white transition-colors cursor-pointer">info@bersamajayalestari.com</span>
+                                class="text-green-100/80 hover:text-white transition-colors cursor-pointer">bjlestari22@gmail.com</span>
                         </li>
 
                         <li class="flex items-center gap-4 group">
@@ -598,8 +598,8 @@
                                         d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
                                 </svg>
                             </div>
-                            <span class="text-green-100/80 leading-relaxed">[Alamat Lengkap Kantor, Kota, Kode
-                                Pos]</span>
+                            <span class="text-green-100/80 leading-relaxed">Green Lake View Cluster Azalea Blok J no.
+                                57, Jl. Gatot Subroto Kelurahan Curug, Kecamatan Cimanggis, Kota Depok</span>
                         </li>
 
                     </ul>
@@ -608,27 +608,15 @@
                 <div class="md:col-span-4 lg:col-span-5">
                     <h3 class="text-white text-lg font-bold mb-6 tracking-wide">Lokasi</h3>
 
-                    {{--
-                        [OPTIMASI] Google Maps: ganti iframe langsung dengan placeholder klik-untuk-muat.
-                        iframe Maps memuat ~500KB+ JS Google Maps setiap kali halaman dibuka.
-                        Dengan pendekatan ini, Maps hanya dimuat saat user benar-benar klik,
-                        menghemat bandwidth dan mempercepat initial load secara signifikan.
-                    --}}
-                    <div class="w-full h-56 rounded-2xl overflow-hidden shadow-2xl border border-green-800/80 bg-green-900/50 group relative"
-                        id="map-wrapper">
-                        {{-- Placeholder tampilan sebelum diklik --}}
-                        <button onclick="loadMap()"
-                            class="absolute inset-0 w-full h-full flex flex-col items-center justify-center gap-3 text-green-200 hover:text-white transition-colors cursor-pointer bg-green-900/80 hover:bg-green-900/90 z-10"
-                            id="map-placeholder" aria-label="Tampilkan peta">
-                            <svg class="w-10 h-10 opacity-70" fill="none" stroke="currentColor"
-                                viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                                    d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
-                            </svg>
-                            <span class="text-sm font-semibold">Klik untuk menampilkan peta</span>
-                        </button>
-                        {{-- iframe dimuat setelah diklik via JS --}}
-                        <div id="map-container" class="w-full h-full hidden"></div>
+                    {{-- Google Maps --}}
+                    <div
+                        class="w-full h-56 rounded-2xl overflow-hidden shadow-2xl border border-green-800/80 bg-green-900/50 group">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d305.83962962344276!2d106.86960184911905!3d-6.394932168846101!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sgreen%20lake%20view%20!5e1!3m2!1sid!2sid!4v1774581626980!5m2!1sid!2sid"
+                            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            class="opacity-90 group-hover:opacity-100 transition-opacity duration-300">
+                        </iframe>
                     </div>
                 </div>
 
@@ -697,12 +685,8 @@
 
             placeholder.style.display = 'none';
             container.classList.remove('hidden');
-            container.innerHTML = `<iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.66646695627!2d106.82496411537025!3d-6.175392395529452!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f5d2e764b12d%3A0x3d2ad6e1e0e9bcc8!2sMonumen%20Nasional!5e0!3m2!1sid!2sid!4v1670000000000!5m2!1sid!2sid"
-                width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-                class="opacity-90 transition-opacity duration-500">
-            </iframe>`;
+            container.innerHTML =
+                `<iframe src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d1333.3825483440546!2d106.86949293700344!3d-6.394999476352189!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sgreen%20lake%20view%20!5e1!3m2!1sid!2sid!4v1774581415242!5m2!1sid!2sid" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
         }
 
         document.addEventListener('DOMContentLoaded', () => {
