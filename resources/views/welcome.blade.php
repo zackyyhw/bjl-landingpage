@@ -398,20 +398,19 @@
                      1. Tambah class 'kbli-card' untuk target JavaScript
                      2. Hover logic sekarang digabung dengan class '.is-active' via CSS custom
                 --}}
-                <div class="kbli-card group relative flex-1 transition-[flex] duration-700 ease-in-out overflow-hidden cursor-pointer border-b lg:border-b-0 lg:border-r border-gray-200/20 last:border-0"
-                    style="will-change: flex;">
+                <div
+                    class="kbli-card group relative flex-1 transition-all duration-700 ease-in-out overflow-hidden cursor-pointer border-b lg:border-b-0 lg:border-r border-gray-200/20 last:border-0">
+                </div>
 
-                    <img src="{{ $item['image'] }}" alt="{{ $item['title'] }}"
-                        class="absolute inset-0 w-full h-full object-cover object-center z-0" loading="lazy"
-                        width="400" height="500">
+                <img src="{{ $item['image'] }}" alt="{{ $item['title'] }}"
+                    class="absolute inset-0 w-full h-full object-cover object-center z-0" loading="lazy"
+                    width="400" height="500">
 
-                    {{-- Overlay gelap --}}
-                    <div class="kbli-overlay absolute inset-0 z-[5] bg-black/60 transition-opacity duration-700 ease-in-out"
-                        style="will-change: opacity;"></div>
+                {{-- Overlay gelap --}}
+                <div class="kbli-overlay absolute inset-0 z-[5] bg-black/60 transition-opacity duration-700 ease-in-out" "></div>
 
                     {{-- Angka Latar Belakang --}}
-                    <div class="kbli-bg-num absolute -bottom-10 -right-5 text-[150px] lg:text-[200px] font-black text-white/5 pointer-events-none transition-transform duration-700 ease-in-out z-10"
-                        style="will-change: transform;">
+                    <div class="kbli-bg-num absolute -bottom-10 -right-5 text-[150px] lg:text-[200px] font-black text-white/5 pointer-events-none transition-transform duration-700 ease-in-out z-10">
                         {{ intval($item['number']) }}
                     </div>
 
@@ -434,36 +433,42 @@
                                 <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor"
                                     viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M19 9l-7 7-7-7"></path>
-                                </svg>
-                            </div>
-                        </div>
-
-                        {{-- Hidden Details (KBLI & Deskripsi) --}}
-                        <div
-                            class="kbli-details overflow-hidden max-h-0 transition-[max-height] duration-700 ease-in-out">
-                            <div class="pt-4 lg:min-w-[350px] opacity-0 transition-opacity duration-500 delay-150 kbli-content"
-                                style="will-change: opacity;">
-                                <p class="text-xs font-bold {{ $item['accent'] }} uppercase tracking-widest mb-1">
-                                    {{ $item['kbli'] }}
-                                </p>
-                                <p class="text-sm lg:text-lg text-white/90 leading-relaxed">
-                                    {{ $item['desc'] }}
-                                </p>
-                            </div>
-                        </div>
-                    </div>
+                                        d=" M19 9l-7 7-7-7">
+                    </path>
+                    </svg>
                 </div>
-            @endforeach
+        </div>
+
+        {{-- Hidden Details (KBLI & Deskripsi) --}}
+        <div class="kbli-details overflow-hidden max-h-0 transition-[max-height] duration-700 ease-in-out">
+            <div class="pt-4 lg:min-w-[350px] opacity-0 transition-opacity duration-500 delay-150 kbli-content">
+                <p class="text-xs font-bold {{ $item['accent'] }} uppercase tracking-widest mb-1">
+                    {{ $item['kbli'] }}
+                </p>
+                <p class="text-sm lg:text-lg text-white/90 leading-relaxed">
+                    {{ $item['desc'] }}
+                </p>
+            </div>
+        </div>
+        </div>
+        </div>
+        @endforeach
         </div>
     </section>
 
     {{-- CSS Khusus untuk Logic Active/Hover agar lebih terkontrol --}}
     <style>
         /* Logic untuk Desktop (Layar besar) - Tetap pakai Hover */
+        /* Logic untuk Desktop (Layar besar) - Tetap pakai Hover */
         @media (min-width: 1024px) {
+            .kbli-card {
+                /* Tambahkan ini agar transisi dasar flex-nya lebih terarah */
+                transition: flex-grow 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+            }
+
             .kbli-card:hover {
-                flex: 4;
+                flex-grow: 3.5;
+                /* Gunakan flex-grow saja, dan angkanya tidak perlu terlalu ekstrim */
             }
 
             .kbli-card:hover .kbli-overlay {
@@ -471,15 +476,26 @@
             }
 
             .kbli-card:hover .kbli-bg-num {
-                transform: translateY(-24px);
+                transform: translateY(-24px) scale(1.1);
+                /* Tambah scale agar animasi pakai GPU */
             }
 
             .kbli-card:hover .kbli-details {
-                max-height: 10rem;
+                max-height: 12rem;
             }
 
             .kbli-card:hover .kbli-content {
                 opacity: 1;
+            }
+
+            /* Trik optimasi: sedikit perbesar gambar saat hover agar GPU mem-bypass kalkulasi object-cover yang berat */
+            .kbli-card:hover>img {
+                transform: scale(1.05);
+                transition: transform 0.7s ease-out;
+            }
+
+            .kbli-card>img {
+                transition: transform 0.7s ease-out;
             }
         }
 
