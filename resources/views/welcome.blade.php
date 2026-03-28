@@ -293,7 +293,7 @@
 
                         <div
                             class="absolute top-6 right-6 bg-amber-500/90 backdrop-blur-sm text-white text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider shadow-md">
-                            Coming Soon
+                            Pangan Premium
                         </div>
                     </div>
 
@@ -301,20 +301,17 @@
                         <div
                             class="absolute -top-10 left-8 w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-lg">
                             <div
-                                class="w-12 h-12 rounded-full bg-amber-50 flex items-center justify-center text-amber-500">
+                                class="w-12 h-12 rounded-full bg-amber-50 flex items-center justify-center text-amber-600">
                                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M21 15a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v10z"></path>
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M9 21h6"></path>
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M12 17v4"></path>
+                                        d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z">
+                                    </path>
                                 </svg>
                             </div>
                         </div>
 
                         <h3
-                            class="mt-4 text-2xl font-bold text-gray-900 mb-3 group-hover:text-amber-500 transition-colors duration-300">
+                            class="mt-4 text-2xl font-bold text-gray-900 mb-3 group-hover:text-amber-600 transition-colors duration-300">
                             Pasokan Pangan Hotel
                         </h3>
                         <p class="text-gray-600 mb-8 leading-relaxed">
@@ -333,7 +330,6 @@
 
         @php
             $kbliGroups = [
-                // ... (Array KBLI tetap sama seperti sebelumnya, tidak ada yang berubah)
                 [
                     'number' => '01',
                     'title' => 'General Trading',
@@ -392,30 +388,39 @@
             <p class="mt-4 text-gray-600 tracking-wider">Pilih pilar di bawah untuk melihat detail layanan kami.</p>
         </div>
 
-        <div class="flex flex-col lg:flex-row w-full flex-1 min-h-[150vh] lg:min-h-[500px]" id="kbli-container">
+        {{--
+            [FIX PERFORMA]
+            Container pakai contain: layout style — isolasi reflow agar perubahan flex di dalam
+            tidak mempengaruhi layout elemen lain di luar section ini.
+        --}}
+        <div class="flex flex-col lg:flex-row w-full flex-1 min-h-[150vh] lg:min-h-[500px] kbli-container"
+            id="kbli-container">
             @foreach ($kbliGroups as $item)
-                {{-- PERUBAHAN PENTING PADA CLASS:
-                     1. Tambah class 'kbli-card' untuk target JavaScript
-                     2. Hover logic sekarang digabung dengan class '.is-active' via CSS custom
+                {{--
+                    [FIX PERFORMA] Setiap card pakai:
+                    - will-change: flex-grow  → hint browser untuk promote ke GPU layer
+                    - contain: layout style   → isolasi reflow per-card
+                    - transition hanya flex-grow (bukan transition-all)
                 --}}
                 <div
-                    class="kbli-card group relative flex-1 transition-all duration-700 ease-in-out overflow-hidden cursor-pointer border-b lg:border-b-0 lg:border-r border-gray-200/20 last:border-0">
-                </div>
+                    class="kbli-card group relative flex-1 overflow-hidden cursor-pointer border-b lg:border-b-0 lg:border-r border-gray-200/20 last:border-0">
 
-                <img src="{{ $item['image'] }}" alt="{{ $item['title'] }}"
-                    class="absolute inset-0 w-full h-full object-cover object-center z-0" loading="lazy"
-                    width="400" height="500">
+                    {{-- Background Image --}}
+                    <img src="{{ $item['image'] }}" alt="{{ $item['title'] }}"
+                        class="kbli-img absolute inset-0 w-full h-full object-cover object-center z-0" loading="lazy"
+                        width="400" height="500">
 
-                {{-- Overlay gelap --}}
-                <div class="kbli-overlay absolute inset-0 z-[5] bg-black/60 transition-opacity duration-700 ease-in-out" "></div>
+                    {{-- Overlay gelap --}}
+                    <div class="kbli-overlay absolute inset-0 z-[5] bg-black/60"></div>
 
                     {{-- Angka Latar Belakang --}}
-                    <div class="kbli-bg-num absolute -bottom-10 -right-5 text-[150px] lg:text-[200px] font-black text-white/5 pointer-events-none transition-transform duration-700 ease-in-out z-10">
+                    <div
+                        class="kbli-bg-num absolute -bottom-10 -right-5 text-[150px] lg:text-[200px] font-black text-white/5 pointer-events-none z-10">
                         {{ intval($item['number']) }}
                     </div>
 
                     <div class="absolute inset-0 p-6 lg:p-10 flex flex-col justify-end z-20">
-                        {{-- Wrapper untuk Header (Ikon + Judul) agar rata sejajar di mobile --}}
+                        {{-- Header (Ikon + Judul) --}}
                         <div class="flex items-center justify-between w-full">
                             <div class="flex flex-col lg:flex-row lg:items-center gap-2 lg:gap-4">
                                 <div
@@ -427,102 +432,166 @@
                                 </h3>
                             </div>
 
-                            {{-- Indikator Panah (Muncul di Mobile, Hilang di Desktop) --}}
+                            {{-- Indikator Panah Mobile --}}
                             <div
-                                class="lg:hidden w-8 h-8 rounded-full bg-white/10 flex items-center justify-center shrink-0 kbli-indicator transition-transform duration-500">
+                                class="lg:hidden w-8 h-8 rounded-full bg-white/10 flex items-center justify-center shrink-0 kbli-indicator">
                                 <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor"
                                     viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d=" M19 9l-7 7-7-7">
-                    </path>
-                    </svg>
-                </div>
-        </div>
+                                        d="M19 9l-7 7-7-7">
+                                    </path>
+                                </svg>
+                            </div>
+                        </div>
 
-        {{-- Hidden Details (KBLI & Deskripsi) --}}
-        <div class="kbli-details overflow-hidden max-h-0 transition-[max-height] duration-700 ease-in-out">
-            <div class="pt-4 lg:min-w-[350px] opacity-0 transition-opacity duration-500 delay-150 kbli-content">
-                <p class="text-xs font-bold {{ $item['accent'] }} uppercase tracking-widest mb-1">
-                    {{ $item['kbli'] }}
-                </p>
-                <p class="text-sm lg:text-lg text-white/90 leading-relaxed">
-                    {{ $item['desc'] }}
-                </p>
-            </div>
-        </div>
-        </div>
-        </div>
-        @endforeach
+                        {{--
+                            [FIX PERFORMA] Ganti transition max-height (trigger layout reflow)
+                            → pakai opacity + transform (GPU-only, zero layout cost).
+                            visibility:hidden saat tersembunyi agar tidak makan ruang aksesibilitas.
+                        --}}
+                        <div class="kbli-details pt-4 lg:min-w-[350px]">
+                            <div class="kbli-content">
+                                <p class="text-xs font-bold {{ $item['accent'] }} uppercase tracking-widest mb-1">
+                                    {{ $item['kbli'] }}
+                                </p>
+                                <p class="text-sm lg:text-lg text-white/90 leading-relaxed">
+                                    {{ $item['desc'] }}
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            @endforeach
         </div>
     </section>
 
-    {{-- CSS Khusus untuk Logic Active/Hover agar lebih terkontrol --}}
-    <style>
-        /* Logic untuk Desktop (Layar besar) - Tetap pakai Hover */
-        /* Logic untuk Desktop (Layar besar) - Tetap pakai Hover */
-        @media (min-width: 1024px) {
-            .kbli-card {
-                /* Tambahkan ini agar transisi dasar flex-nya lebih terarah */
-                transition: flex-grow 0.6s cubic-bezier(0.25, 1, 0.5, 1);
-            }
+    {{--
+        [FIX PERFORMA KBLI] — Ringkasan perubahan dari versi lama:
+        ============================================================
+        SEBELUM (boros, CPU-bound):
+          - transition: flex-grow 0.6s  → masih GPU tapi trigger reflow semua sibling
+          - transition: max-height 0.7s → SANGAT BERAT, paksa browser hitung ulang layout tiap frame
+          - transition-all              → browser pantau SEMUA properti CSS
+          - Tidak ada contain / will-change
 
+        SESUDAH (ringan, GPU-bound):
+          - flex-grow tetap dipakai, tapi dengan contain: layout style di container
+            agar reflow tidak bocor keluar section KBLI
+          - max-height DIHAPUS, diganti opacity + transform: translateY
+            → hanya compositing layer, nol layout cost
+          - transition spesifik per properti (bukan transition-all)
+          - will-change: flex-grow pada .kbli-card
+          - will-change: transform, opacity pada .kbli-details & .kbli-img
+    --}}
+    <style>
+        /* Isolasi reflow agar animasi flex-grow tidak mempengaruhi elemen luar */
+        .kbli-container {
+            contain: layout style;
+        }
+
+        /* Base state semua card */
+        .kbli-card {
+            /* Hanya animasikan flex-grow — spesifik, bukan transition-all */
+            transition: flex-grow 0.55s cubic-bezier(0.25, 1, 0.5, 1);
+            /* Hint GPU untuk promote layer sebelum animasi mulai */
+            will-change: flex-grow;
+        }
+
+        /* ── Overlay: opacity saja (GPU layer) ── */
+        .kbli-overlay {
+            transition: opacity 0.5s ease;
+            will-change: opacity;
+        }
+
+        /* ── Background number: transform saja (GPU layer) ── */
+        .kbli-bg-num {
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+            will-change: transform;
+        }
+
+        /* ── Gambar: transform saja (GPU layer) ── */
+        .kbli-img {
+            transition: transform 0.7s ease-out;
+            will-change: transform;
+        }
+
+        /* ── Details panel: opacity + translateY (GPU-only, ZERO layout cost) ── */
+        .kbli-details {
+            /* Ganti max-height → opacity + transform */
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+            will-change: transform, opacity;
+            /* Sembunyikan dari screen reader & pointer saat tidak aktif */
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* ── Indikator panah mobile ── */
+        .kbli-indicator {
+            transition: transform 0.4s ease;
+            will-change: transform;
+        }
+
+        /* ══════════════════════════════════════
+           DESKTOP — hover state
+        ══════════════════════════════════════ */
+        @media (min-width: 1024px) {
             .kbli-card:hover {
                 flex-grow: 3.5;
-                /* Gunakan flex-grow saja, dan angkanya tidak perlu terlalu ekstrim */
             }
 
             .kbli-card:hover .kbli-overlay {
-                background-color: rgba(0, 0, 0, 0.45);
+                opacity: 0.75;
+                /* sedikit lebih terang saat hover */
             }
 
             .kbli-card:hover .kbli-bg-num {
                 transform: translateY(-24px) scale(1.1);
-                /* Tambah scale agar animasi pakai GPU */
+            }
+
+            .kbli-card:hover .kbli-img {
+                transform: scale(1.05);
             }
 
             .kbli-card:hover .kbli-details {
-                max-height: 12rem;
-            }
-
-            .kbli-card:hover .kbli-content {
                 opacity: 1;
-            }
-
-            /* Trik optimasi: sedikit perbesar gambar saat hover agar GPU mem-bypass kalkulasi object-cover yang berat */
-            .kbli-card:hover>img {
-                transform: scale(1.05);
-                transition: transform 0.7s ease-out;
-            }
-
-            .kbli-card>img {
-                transition: transform 0.7s ease-out;
+                transform: translateY(0);
+                visibility: visible;
+                pointer-events: auto;
             }
         }
 
-        /* Logic untuk Mobile (Class based via JS) */
+        /* ══════════════════════════════════════
+           MOBILE — class .is-active via JS
+        ══════════════════════════════════════ */
         .kbli-card.is-active {
             flex: 3;
         }
 
-        /* Di mobile, flex expand lebih besar */
         .kbli-card.is-active .kbli-overlay {
-            background-color: rgba(0, 0, 0, 0.45);
+            opacity: 0.75;
+        }
+
+        .kbli-card.is-active .kbli-img {
+            transform: scale(1.04);
+        }
+
+        .kbli-card.is-active .kbli-bg-num {
+            transform: translateY(-16px) scale(1.08);
         }
 
         .kbli-card.is-active .kbli-details {
-            max-height: 15rem;
-        }
-
-        /* Beri ruang ekstra untuk teks panjang di mobile */
-        .kbli-card.is-active .kbli-content {
             opacity: 1;
+            transform: translateY(0);
+            visibility: visible;
+            pointer-events: auto;
         }
 
         .kbli-card.is-active .kbli-indicator {
             transform: rotate(180deg);
         }
-
-        /* Putar panah */
     </style>
 
     <footer id="kontak" class="relative bg-green-950 text-green-200 pt-20 pb-10 overflow-hidden">
@@ -545,7 +614,7 @@
 
                     <div class="flex gap-4">
                         <a href="#" target="_blank"
-                            class="w-10 h-10 rounded-full bg-green-900 border border-green-800 flex items-center justify-center text-green-400 hover:bg-emerald-500 hover:text-white hover:border-emerald-500 transition-all duration-300">
+                            class="w-10 h-10 rounded-full bg-green-900 border border-green-800 flex items-center justify-center text-green-400 hover:bg-emerald-500 hover:text-white hover:border-emerald-500 transition-colors duration-300">
                             <span class="sr-only">Instagram</span>
                             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                                 <path
@@ -554,7 +623,7 @@
                         </a>
 
                         <a href="#" target="_blank"
-                            class="w-10 h-10 rounded-full bg-green-900 border border-green-800 flex items-center justify-center text-green-400 hover:bg-emerald-500 hover:text-white hover:border-emerald-500 transition-all duration-300">
+                            class="w-10 h-10 rounded-full bg-green-900 border border-green-800 flex items-center justify-center text-green-400 hover:bg-emerald-500 hover:text-white hover:border-emerald-500 transition-colors duration-300">
                             <span class="sr-only">TikTok</span>
                             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                                 <path
@@ -563,7 +632,7 @@
                         </a>
 
                         <a href="https://wa.me/6285122333974" target="_blank"
-                            class="w-10 h-10 rounded-full bg-green-900 border border-green-800 flex items-center justify-center text-green-400 hover:bg-emerald-500 hover:text-white hover:border-emerald-500 transition-all duration-300">
+                            class="w-10 h-10 rounded-full bg-green-900 border border-green-800 flex items-center justify-center text-green-400 hover:bg-emerald-500 hover:text-white hover:border-emerald-500 transition-colors duration-300">
                             <span class="sr-only">WhatsApp</span>
                             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                                 <path
@@ -599,8 +668,9 @@
                                     </path>
                                 </svg>
                             </div>
-                            <span
-                                class="text-green-100/80 hover:text-white transition-colors cursor-pointer">bjlestari22@gmail.com</span>
+                            <span class="text-green-100/80 hover:text-white transition-colors cursor-pointer">
+                                info@bersamajayalestari.com
+                            </span>
                         </li>
 
                         <li class="flex items-center gap-4 group">
@@ -624,15 +694,26 @@
                 <div class="md:col-span-4 lg:col-span-5">
                     <h3 class="text-white text-lg font-bold mb-6 tracking-wide">Lokasi</h3>
 
-                    {{-- Google Maps --}}
+                    {{-- Google Maps — lazy load via klik --}}
                     <div
                         class="w-full h-56 rounded-2xl overflow-hidden shadow-2xl border border-green-800/80 bg-green-900/50 group">
-                        <iframe
-                            src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d305.83962962344276!2d106.86960184911905!3d-6.394932168846101!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sgreen%20lake%20view%20!5e1!3m2!1sid!2sid!4v1774581626980!5m2!1sid!2sid"
-                            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
-                            referrerpolicy="no-referrer-when-downgrade"
-                            class="opacity-90 group-hover:opacity-100 transition-opacity duration-300">
-                        </iframe>
+
+                        {{-- Placeholder klik-untuk-muat --}}
+                        <div id="map-placeholder"
+                            class="w-full h-full flex flex-col items-center justify-center gap-3 cursor-pointer hover:bg-green-800/60 transition-colors"
+                            onclick="loadMap()">
+                            <svg class="w-10 h-10 text-emerald-400" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.243-4.243a8 8 0 1111.314 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                            <span class="text-sm text-green-300 font-medium">Klik untuk membuka peta</span>
+                        </div>
+
+                        {{-- Container iframe (hidden until clicked) --}}
+                        <div id="map-container" class="hidden w-full h-full"></div>
                     </div>
                 </div>
 
@@ -650,9 +731,8 @@
     </footer>
 
     <style>
-        /* [OPTIMASI] Ganti animate-bounce Tailwind dengan keyframe CSS ringan.
-           will-change: transform memberi hint ke browser untuk compositing layer tersendiri,
-           sehingga animasi tidak memicu repaint layout keseluruhan. */
+        /* [OPTIMASI] Float badge: keyframe CSS ringan pakai transform saja (GPU layer).
+           will-change: transform sudah di-inline style pada element-nya. */
         @keyframes floatBadge {
 
             0%,
@@ -667,8 +747,7 @@
     </style>
 
     <script>
-        // [OPTIMASI] Scroll listener dengan requestAnimationFrame throttle.
-        // Tanpa ini, handler jalan ratusan kali/detik saat scroll.
+        // ── Navbar scroll effect (rAF throttled + passive listener) ──────────────
         (function() {
             const nav = document.getElementById('navbar');
             let ticking = false;
@@ -691,62 +770,80 @@
                 }
             }, {
                 passive: true
-            }); // [OPTIMASI] passive: true agar scroll tidak diblokir
+            });
         })();
 
-        // [OPTIMASI] Maps: muat iframe hanya saat diklik, bukan saat halaman pertama dibuka.
+        // ── Lazy-load Google Maps iframe ──────────────────────────────────────────
         function loadMap() {
             const placeholder = document.getElementById('map-placeholder');
             const container = document.getElementById('map-container');
-
             placeholder.style.display = 'none';
             container.classList.remove('hidden');
-            container.innerHTML =
-                `<iframe src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d1333.3825483440546!2d106.86949293700344!3d-6.394999476352189!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sgreen%20lake%20view%20!5e1!3m2!1sid!2sid!4v1774581415242!5m2!1sid!2sid" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+            container.innerHTML = `<iframe
+                src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d1333.3825483440546!2d106.86949293700344!3d-6.394999476352189!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sgreen%20lake%20view%20!5e1!3m2!1sid!2sid!4v1774581415242!5m2!1sid!2sid"
+                width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"></iframe>`;
         }
 
         document.addEventListener('DOMContentLoaded', () => {
+
+            // ── SPA-style routing ────────────────────────────────────────────────
             const routes = {
                 '/tentang-kami': 'tentang-kami',
                 '/layanan': 'layanan',
                 '/kbli': 'kbli',
-                '/kontak': 'kontak'
+                '/kontak': 'kontak',
             };
 
-            // LOGIKA BARU: Penanganan saat Refresh (F5)
-            const currentPath = window.location.pathname;
-            if (currentPath !== '/') {
-                // 1. Secara instan hapus /kbli dari address bar dan ganti jadi '/'
-                // (Tanpa me-reload halaman sama sekali)
+            // Saat F5 di path tertentu → kembalikan ke '/' tanpa reload
+            if (window.location.pathname !== '/') {
                 window.history.replaceState(null, '', '/');
-
-                // 2. Paksa layar untuk langsung berada di paling atas
                 window.scrollTo(0, 0);
             }
 
-            // Fungsi saat menu Navbar diklik
-            const navLinks = document.querySelectorAll('.nav-link');
-            navLinks.forEach(link => {
+            // Klik nav-link → smooth scroll + update address bar
+            document.querySelectorAll('.nav-link').forEach(link => {
                 link.addEventListener('click', function(e) {
-                    const url = new URL(this.href);
-                    const path = url.pathname;
-
+                    const path = new URL(this.href).pathname;
                     if (routes[path]) {
-                        e.preventDefault(); // Mencegah browser loading
-
-                        // Gulir halus ke section yang dituju
+                        e.preventDefault();
                         const section = document.getElementById(routes[path]);
                         if (section) section.scrollIntoView({
                             behavior: 'smooth'
                         });
-
-                        // Tambahkan path ke address bar (misal: /kbli)
                         window.history.pushState(null, '', path);
+                    }
+                });
+            });
+
+            // ── KBLI accordion (mobile only) ─────────────────────────────────────
+            const kbliCards = document.querySelectorAll('.kbli-card');
+
+            kbliCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    if (window.innerWidth >= 1024) return; // desktop pakai CSS hover
+
+                    const isActive = this.classList.contains('is-active');
+
+                    // Tutup semua
+                    kbliCards.forEach(c => c.classList.remove('is-active'));
+
+                    // Toggle card yang diklik
+                    if (!isActive) {
+                        this.classList.add('is-active');
+                        // Scroll card ke tengah layar agar konten terlihat
+                        setTimeout(() => {
+                            this.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'center'
+                            });
+                        }, 50);
                     }
                 });
             });
         });
 
+        // ── Mobile hamburger menu ─────────────────────────────────────────────────
         function toggleMobileMenu() {
             const menu = document.getElementById('mobile-menu');
             const h1 = document.getElementById('ham-1');
@@ -767,37 +864,6 @@
                 h3.style.transform = '';
             }
         }
-
-        // Script untuk Interaksi KBLI Accordion (Khusus Layar Sentuh/Mobile)
-        document.addEventListener('DOMContentLoaded', () => {
-            const kbliCards = document.querySelectorAll('.kbli-card');
-
-            kbliCards.forEach(card => {
-                card.addEventListener('click', function() {
-                    // Deteksi jika user berada di layar mobile (lebar < 1024px)
-                    if (window.innerWidth < 1024) {
-                        // Cek apakah kartu yang di-klik sudah aktif
-                        const isActive = this.classList.contains('is-active');
-
-                        // Tutup semua kartu terlebih dahulu
-                        kbliCards.forEach(c => c.classList.remove('is-active'));
-
-                        // Jika kartu yang di-klik sebelumnya belum aktif, maka aktifkan
-                        if (!isActive) {
-                            this.classList.add('is-active');
-
-                            // Opsional: Gulir halus layar agar kartu yang terbuka berada di tengah pandangan
-                            setTimeout(() => {
-                                this.scrollIntoView({
-                                    behavior: 'smooth',
-                                    block: 'center'
-                                });
-                            }, 300); // Delay sedikit menunggu animasi expand selesai
-                        }
-                    }
-                });
-            });
-        });
     </script>
 
 </body>
